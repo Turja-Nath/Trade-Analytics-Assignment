@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HS 380891 Export Strategy & Unit Economics Simulator — India Insecticides</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & EXECUTIVE AGRICHEM TRADE INTELLIGENCE PALETTE
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-tint-emerald: #ECFDF5;
+      --bg-tint-amber: #FFFBEB;
+      --bg-tint-coral: #FFF7ED;
+      --header-deep: #0F292E;
+      --header-mid: #163B42;
+      --primary-emerald: #0F766E;
+      --primary-emerald-dark: #0D5C56;
+      --primary-emerald-light: #14B8A6;
+      --accent-amber: #D97706;
+      --accent-coral: #C2410C;
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --border-mid: #CBD5E1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.10);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    /* ==========================================================================
+       TOP APPLICATION HEADER
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--header-deep) 0%, var(--header-mid) 100%);
+      color: #FFFFFF;
+      padding: 1.15rem 1.5rem;
+      border-bottom: 3px solid var(--primary-emerald-light);
+    }
+
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-badge {
+      background: rgba(20, 184, 166, 0.18);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      color: #5EEAD4;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-top: 0.15rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #F8FAFC;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-emerald {
+      background: var(--primary-emerald);
+      color: #FFFFFF;
+      border-color: var(--primary-emerald);
+    }
+
+    .btn-emerald:hover {
+      background: var(--primary-emerald-dark);
+    }
+
+    .btn-subtle {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border-mid);
+    }
+
+    .btn-subtle:hover {
+      background: #E2E8F0;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.76rem;
+    }
+
+    /* ==========================================================================
+       STICKY LIVE SUMMARY PANEL (ALWAYS VISIBLE EXECUTIVE RIBBON)
+       ========================================================================== */
+    .sticky-kpi-bar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-mid);
+      box-shadow: var(--shadow-md);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .sticky-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .kpi-ribbon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .kpi-pill {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-left: 3.5px solid var(--primary-emerald);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.7rem;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .kpi-pill.kpi-amber {
+      border-left-color: var(--accent-amber);
+    }
+
+    .kpi-pill.kpi-coral {
+      border-left-color: var(--accent-coral);
+      background: var(--bg-tint-coral);
+    }
+
+    .kpi-pill.kpi-emerald {
+      border-left-color: var(--primary-emerald);
+      background: var(--bg-tint-emerald);
+    }
+
+    .kpi-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 0.1rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-sub {
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      margin-top: 0.08rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-emerald);
+      margin-right: 0.35rem;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & 6-STEP NAVIGATION BAR
+       ========================================================================== */
+    .main-wrap {
+      max-width: 1380px;
+      margin: 1.35rem auto 0;
+      padding: 0 1.5rem;
+    }
+
+    .step-nav-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .step-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-tab:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .step-tab.active {
+      background: var(--header-deep);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .step-tab.active .step-num {
+      background: var(--primary-emerald-light);
+      color: var(--header-deep);
+    }
+
+    /* ==========================================================================
+       SECTION CARDS, GRIDS & TYPOGRAPHY
+       ========================================================================== */
+    .step-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .step-section.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-emerald);
+      margin-bottom: 0.2rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--header-deep);
+    }
+
+    .section-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid-asymmetric {
+      display: grid;
+      grid-template-columns: 1.05fr 1.35fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--header-deep);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-emerald { background: #D1FAE5; color: #065F46; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+    .badge-coral { background: #FFEDD5; color: #9A3412; }
+    .badge-slate { background: #E2E8F0; color: #334155; }
+
+    /* ==========================================================================
+       TABLES, INPUTS, SLIDERS & METRIC BOXES
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--header-deep);
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 0.65rem 0.75rem;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #FAFCFF;
+    }
+
+    tr.highlight-row td {
+      background: var(--bg-tint-emerald) !important;
+      font-weight: 600;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .control-group {
+      margin-bottom: 0.95rem;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .control-val-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary-emerald);
+      background: var(--bg-tint-emerald);
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary-emerald);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 0.48rem 0.65rem;
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.25);
+      border-color: var(--primary-emerald);
+    }
+
+    /* ==========================================================================
+       HS HIERARCHY TREE & SKU TOGGLE (STEP 1)
+       ========================================================================== */
+    .hs-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .hs-node {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      background: var(--bg-canvas);
+    }
+
+    .hs-node.level-2 { margin-left: 1.25rem; border-left-color: var(--accent-amber); }
+    .hs-node.level-3 { margin-left: 2.5rem; border-left-color: var(--primary-emerald); background: var(--bg-tint-emerald); }
+
+    .hs-code {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--header-deep);
+    }
+
+    .sku-toggle-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .sku-btn {
+      padding: 0.65rem;
+      border: 1.5px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .sku-btn.active {
+      border-color: var(--primary-emerald);
+      background: var(--bg-tint-emerald);
+      color: var(--header-deep);
+    }
+
+    /* ==========================================================================
+       HORIZONTAL BAR VISUALS & CHARTS
+       ========================================================================== */
+    .bar-row {
+      margin-bottom: 0.75rem;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ==========================================================================
+       STEP FOOTER NAVIGATION
+       ========================================================================== */
+    .step-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* ==========================================================================
+       MODAL / DRAWER FOR DATA CONSTANTS GUIDE
+       ========================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 1200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 780px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .code-snippet {
+      background: #0F172A;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      line-height: 1.45;
+      margin: 0.75rem 0;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .kpi-ribbon-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-asymmetric {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .kpi-ribbon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .sticky-kpi-bar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. TOP APPLICATION HEADER
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-badge">HS 380891</div>
+        <div>
+          <h1 class="brand-title">HS 380891 Export Strategy &amp; Unit Economics Simulator</h1>
+          <p class="brand-subtitle">Indian Insecticides Export Business Model • Grounded in 2025 ITC Trade Map &amp; MacMap Data</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline-light" id="btnShowAll">Show All Steps</button>
+        <button type="button" class="btn btn-outline-light" id="btnDataGuide">Data Constants Guide</button>
+        <button type="button" class="btn btn-emerald" id="btnResetBaseline">Reset to 2025 Baseline</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. ALWAYS-VISIBLE STICKY LIVE SUMMARY PANEL (6-KPI EXECUTIVE RIBBON)
+       ======================================================================== -->
+  <section class="sticky-kpi-bar" aria-label="Live Export Model Summary">
+    <div class="sticky-inner">
+      <div class="kpi-ribbon-grid">
+        <div class="kpi-pill kpi-emerald" id="kpiCardMarket">
+          <div class="kpi-label"><span>1. Chosen Market</span><span class="badge badge-emerald" id="kpiMarketRank">#1</span></div>
+          <div class="kpi-value" id="kpiChosenMarket">Viet Nam</div>
+          <div class="kpi-sub" id="kpiChosenMarketSub">Score 4.03/5.00 • 0.00% MFN Duty</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label"><span>2. Year 1 Volume</span><span>MT</span></div>
+          <div class="kpi-value" id="kpiTotalVolume">1,000 Tons</div>
+          <div class="kpi-sub" id="kpiVolumeShareSub">4.68% of Viet Nam Imports</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="kpi-label"><span>3. Year 1 Revenue</span><span>FOB</span></div>
+          <div class="kpi-value" id="kpiRevenue">$8.20M</div>
+          <div class="kpi-sub" id="kpiRevenueInr">₹70.11 Cr (@ ₹85.5/$)</div>
+        </div>
+        <div class="kpi-pill kpi-emerald" id="kpiCardProfit">
+          <div class="kpi-label"><span>4. Year 1 Net Profit</span><span>EBITDA</span></div>
+          <div class="kpi-value" id="kpiNetProfit">+$1,100k</div>
+          <div class="kpi-sub" id="kpiNetProfitInr">+₹9.41 Cr • 13.4% Margin</div>
+        </div>
+        <div class="kpi-pill kpi-amber">
+          <div class="kpi-label"><span>5. Break-Even Pt</span><span>BEP</span></div>
+          <div class="kpi-value" id="kpiBreakEven">463.4 Tons</div>
+          <div class="kpi-sub" id="kpiBreakEvenSub">$3.80M Rev • +536.6T Buffer</div>
+        </div>
+        <div class="kpi-pill kpi-coral" id="kpiCardWorst">
+          <div class="kpi-label"><span>6. Worst-Case Profit</span><span>STRESS</span></div>
+          <div class="kpi-value" id="kpiWorstCase">-$130k</div>
+          <div class="kpi-sub" id="kpiWorstCaseSub">Price War (-15%) / Cost (+20%)</div>
+        </div>
+      </div>
+      <div class="status-strip">
+        <div><span class="status-dot"></span><strong>Live Simulation Active:</strong> Adjusting weights, volumes, prices, costs, or shocks updates all 6 KPIs instantaneously.</div>
+        <div id="statusCorridorSummary">Corridor: Nhava Sheva (JNPT) → Cat Lai (12–16 days, IMDG Class 6.1)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. HORIZONTAL 6-STEP NAVIGATION BAR & MAIN WORKSPACE
+       ======================================================================== -->
+  <main class="main-wrap">
+    <nav class="step-nav-bar" aria-label="6-Step Export Business Model Navigation">
+      <div class="step-tabs" id="stepTabs">
+        <button type="button" class="step-tab active" data-step="1"><span class="step-num">1</span>Product &amp; Code</button>
+        <button type="button" class="step-tab" data-step="2"><span class="step-num">2</span>India's Edge</button>
+        <button type="button" class="step-tab" data-step="3"><span class="step-num">3</span>Market Choice</button>
+        <button type="button" class="step-tab" data-step="4"><span class="step-num">4</span>How Much (Volume)</button>
+        <button type="button" class="step-tab" data-step="5"><span class="step-num">5</span>Money &amp; Risk</button>
+        <button type="button" class="step-tab" data-step="6"><span class="step-num">6</span>Market Access &amp; Plan</button>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         STEP 1: PRODUCT & CODE
+         ====================================================================== -->
+    <section class="step-section visible" id="step-1">
+      <div class="section-header-card">
+        <div>
+          <div class="section-eyebrow">Step 1 of 6 • Harmonized System &amp; SKU Architecture</div>
+          <h2 class="section-title">Product Definition, Tariff Hierarchy &amp; Export Specifications</h2>
+          <p class="section-desc">Clarifying the 6-digit HS 380891 boundary and national 8-/10-digit tariff subheadings that govern duty and regulatory treatment.</p>
+        </div>
+        <span class="badge badge-emerald">HS 6-Digit: 3808.91</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Harmonized System (HS) Classification Tree</span>
+            <span class="badge badge-slate">WCO / ITC Nomenclature</span>
+          </div>
+          <div class="hs-tree">
+            <div class="hs-node">
+              <div class="hs-code">Chapter 38 — Miscellaneous Chemical Products</div>
+              <div style="font-size:0.81rem; color:var(--text-secondary); margin-top:0.2rem;">Covers formulated chemical preparations, specialty intermediates, and agrochemical inputs.</div>
+            </div>
+            <div class="hs-node level-2">
+              <div class="hs-code">Heading 3808 — Insecticides, Rodenticides, Fungicides, Herbicides &amp; Disinfectants</div>
+              <div style="font-size:0.81rem; color:var(--text-secondary); margin-top:0.2rem;">Put up in forms or packings for retail sale or as preparations or articles (e.g., sulfur-treated bands, wicks, fly-papers).</div>
+            </div>
+            <div class="hs-node level-3">
+              <div class="hs-code">Subheading 3808.91 — Insecticides (excl. goods of subheadings 3808.52 to 3808.69)</div>
+              <div style="font-size:0.82rem; color:var(--text-main); margin-top:0.25rem;"><strong>Official Definition:</strong> Insecticides, put up in forms or packings for retail sale or as preparations or articles (excluding DDT/Stockholm Convention restricted goods in 3808.52–3808.59 and antimalarial goods in 3808.61–3808.69).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Interactive SKU &amp; Product Positioning Selector</span>
+            <span class="badge badge-amber">Click to Toggle SKU</span>
+          </div>
+          <div class="sku-toggle-bar">
+            <button type="button" class="sku-btn active" id="skuFormulatedBtn">
+              <div>Option A: Formulated Agro-Preparations</div>
+              <div style="font-size:0.74rem; font-weight:500; color:var(--text-secondary); margin-top:0.15rem;">EC / SC / WP Crop Protection SKUs</div>
+            </button>
+            <button type="button" class="sku-btn" id="skuIntermediateBtn">
+              <div>Option B: Technical Intermediates</div>
+              <div style="font-size:0.74rem; font-weight:500; color:var(--text-secondary); margin-top:0.15rem;">Carbamate / Pyrethroid Concentrates</div>
+            </button>
+          </div>
+
+          <div id="skuSpecPanel" style="background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:0.95rem;">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>National 8- / 10-Digit Tariff Line Cross-Reference (MacMap Extracts)</span>
+          <span class="badge badge-slate">Subheading Scope Matters for Duty &amp; Remedies</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate Importer</th>
+                <th>National Tariff Line</th>
+                <th>Captured MacMap Product Description</th>
+                <th class="num">India Duty</th>
+                <th>Trade Remedies</th>
+                <th class="num">Total NTMs</th>
+              </tr>
+            </thead>
+            <tbody id="step1TariffTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-footer-nav">
+        <span style="font-size:0.8rem; color:var(--text-muted);">Step 1 defines the physical &amp; customs classification baseline.</span>
+        <button type="button" class="btn btn-emerald" onclick="goToStep(2)">Next: Step 2 — India's Edge →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 2: INDIA'S EDGE
+         ====================================================================== -->
+    <section class="step-section" id="step-2">
+      <div class="section-header-card">
+        <div>
+          <div class="section-eyebrow">Step 2 of 6 • Supply-Side Competitiveness &amp; Rival Benchmarking</div>
+          <h2 class="section-title">Why India? Global Rank #2, 7.38 RCA &amp; Mid-Tier Pricing Power</h2>
+          <p class="section-desc">2025 ITC Trade Map evidence proving India's structural specialization and value-engineered positioning between China and Western majors.</p>
+        </div>
+        <span class="badge badge-emerald">2025 Trade Map Verified</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="card" style="border-top:3.5px solid var(--primary-emerald);">
+          <div style="font-size:0.74rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">2025 India Export Value</div>
+          <div style="font-size:1.55rem; font-weight:800; color:var(--header-deep); margin:0.25rem 0;">$1,462.8M</div>
+          <div style="font-size:0.79rem; color:var(--text-secondary);">163,440 Tons • <strong>+$899.1M</strong> Net Surplus</div>
+        </div>
+        <div class="card" style="border-top:3.5px solid var(--primary-emerald);">
+          <div style="font-size:0.74rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Global Market Share &amp; Rank</div>
+          <div style="font-size:1.55rem; font-weight:800; color:var(--primary-emerald); margin:0.25rem 0;">12.94% (#2)</div>
+          <div style="font-size:0.79rem; color:var(--text-secondary);">Behind China (22.56%) • <strong>+3%</strong> 2Y Recovery</div>
+        </div>
+        <div class="card" style="border-top:3.5px solid var(--accent-amber);">
+          <div style="font-size:0.74rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Balassa RCA Index</div>
+          <div style="font-size:1.55rem; font-weight:800; color:var(--accent-amber); margin:0.25rem 0;" id="step2RcaDisplay">7.38</div>
+          <div style="font-size:0.79rem; color:var(--text-secondary);"><strong>4.8×</strong> China (1.52) • Strong Specialization</div>
+        </div>
+        <div class="card" style="border-top:3.5px solid var(--header-deep);">
+          <div style="font-size:0.74rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Realized Unit Value</div>
+          <div style="font-size:1.55rem; font-weight:800; color:var(--header-deep); margin:0.25rem 0;">$8,950 / Ton</div>
+          <div style="font-size:0.79rem; color:var(--text-secondary);"><strong>+5.1%</strong> vs $8,515 World Avg • <strong>2.36×</strong> China</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Balassa Revealed Comparative Advantage (RCA) Comparison</span>
+            <span class="badge badge-emerald">RCA &gt; 1.0 = Edge</span>
+          </div>
+          <div id="rcaBarsContainer"></div>
+          <div style="margin-top:0.9rem; padding:0.75rem; background:var(--bg-subtle); border-radius:var(--radius-sm); font-size:0.79rem; color:var(--text-secondary);">
+            <strong>RCA Formula:</strong> (India HS 380891 Share of India Total Exports: <code>0.3276%</code>) ÷ (World HS 380891 Share of World Total Exports: <code>0.0444%</code>) = <strong style="color:var(--primary-emerald);">7.38</strong>.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Export Unit Value Ladder ($/Ton) — Mid-Tier Sweet Spot</span>
+            <span class="badge badge-amber">World Avg: $8,515/T</span>
+          </div>
+          <div id="unitValueBarsContainer"></div>
+          <div style="margin-top:0.9rem; padding:0.75rem; background:var(--bg-tint-emerald); border-radius:var(--radius-sm); font-size:0.79rem; color:var(--text-main);">
+            <strong>Strategic Takeaway:</strong> India commands <strong>2.36× China's unit value ($3,797/T)</strong> via formulated preparations while undercutting high-cost Western formulations from the <strong>USA ($26,536/T)</strong> and <strong>Germany ($40,272/T)</strong> by <strong>66%–78%</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Top 3 Global Rival Exporters &amp; Finger-Kreinin Export Similarity Index (ESI)</span>
+          <span class="badge badge-slate">ESI = Σ min(s_India, s_Rival) across Destination Markets</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exporter (Global Rank)</th>
+                <th class="num">2025 Exports ($k)</th>
+                <th class="num">Global Share</th>
+                <th class="num">5Y Growth</th>
+                <th class="num">Unit Value ($/T)</th>
+                <th class="num">RCA</th>
+                <th class="num">ESI vs. India</th>
+                <th>Key Destination Overlap &amp; Competitive Dynamic</th>
+              </tr>
+            </thead>
+            <tbody id="rivalsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-footer-nav">
+        <button type="button" class="btn btn-subtle" onclick="goToStep(1)">← Back: Step 1</button>
+        <button type="button" class="btn btn-emerald" onclick="goToStep(3)">Next: Step 3 — Market Choice →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 3: MARKET CHOICE (INTERACTIVE WEIGHTED SCORECARD)
+         ====================================================================== -->
+    <section class="step-section" id="step-3">
+      <div class="section-header-card">
+        <div>
+          <div class="section-eyebrow">Step 3 of 6 • Multi-Criteria Market Selection &amp; Sensitivity Check</div>
+          <h2 class="section-title">Interactive 5-Market Weighted Scorecard &amp; Dynamic Ranking</h2>
+          <p class="section-desc">Adjust criteria weights below. The model normalizes weights to 100%, re-ranks all 5 candidate importers, and auto-selects the #1 Chosen Market across Steps 4–6 and the Sticky KPI Ribbon.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="applyWeightPreset('balanced')">Preset: Balanced Base</button>
+          <button type="button" class="btn btn-subtle btn-sm" onclick="applyWeightPreset('growth')">Preset: Growth &amp; Tariff</button>
+          <button type="button" class="btn btn-subtle btn-sm" onclick="applyWeightPreset('scale')">Preset: Scale &amp; Channel</button>
+        </div>
+      </div>
+
+      <div class="grid-asymmetric">
+        <div class="card">
+          <div class="card-title">
+            <span>Criteria Weighting Console</span>
+            <span class="badge badge-emerald" id="weightSumBadge">Normalized: 100%</span>
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.85rem;">
+            Drag sliders to test strategic priorities. Raw slider points are automatically normalized to sum to 100%.
+          </p>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>1. Market Import Size (2025 $M)</span>
+              <span class="control-val-tag" id="wLabelSize">25%</span>
+            </div>
+            <input type="range" id="wSliderSize" min="0" max="60" value="25" oninput="recalculateAll()" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>2. 5-Year Import Value Growth (%)</span>
+              <span class="control-val-tag" id="wLabelGrowth">20%</span>
+            </div>
+            <input type="range" id="wSliderGrowth" min="0" max="60" value="20" oninput="recalculateAll()" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>3. Import Unit Value ($/Ton Realization)</span>
+              <span class="control-val-tag" id="wLabelUnitVal">15%</span>
+            </div>
+            <input type="range" id="wSliderUnitVal" min="0" max="60" value="15" oninput="recalculateAll()" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>4. India Existing Partner Share (%)</span>
+              <span class="control-val-tag" id="wLabelIndiaShare">15%</span>
+            </div>
+            <input type="range" id="wSliderIndiaShare" min="0" max="60" value="15" oninput="recalculateAll()" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>5. Tariff &amp; Trade Remedy Freedom</span>
+              <span class="control-val-tag" id="wLabelTariff">15%</span>
+            </div>
+            <input type="range" id="wSliderTariff" min="0" max="60" value="15" oninput="recalculateAll()" />
+          </div>
+
+          <div class="control-group" style="margin-bottom:0;">
+            <div class="control-header">
+              <span>6. NTM Regulatory Simplicity</span>
+              <span class="control-val-tag" id="wLabelNtm">10%</span>
+            </div>
+            <input type="range" id="wSliderNtm" min="0" max="60" value="10" oninput="recalculateAll()" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Live Weighted Ranking (1.00 – 5.00 Scale)</span>
+            <span class="badge badge-emerald" id="step3WinnerBadge">#1 Chosen: Viet Nam</span>
+          </div>
+          <div id="marketScoreBars" style="margin-bottom:1rem;"></div>
+
+          <div style="background:var(--bg-tint-emerald); border:1px solid #A7F3D0; border-radius:var(--radius-sm); padding:0.85rem; font-size:0.81rem;" id="step3StrategicNote">
+            <!-- Dynamic strategic takeaway populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>5 Candidate Importing Markets — 2025 Trade Map &amp; MacMap Comparison Matrix</span>
+          <span class="badge badge-slate">Sorted Dynamically by Weighted Score</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Importer (Global Rank)</th>
+                <th class="num">2025 Imports ($k)</th>
+                <th class="num">5Y Growth</th>
+                <th class="num">Unit Val ($/T)</th>
+                <th class="num">India Share</th>
+                <th>India Duty &amp; Remedies</th>
+                <th class="num">NTMs</th>
+                <th class="num">Weighted Score</th>
+              </tr>
+            </thead>
+            <tbody id="marketRankingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-footer-nav">
+        <button type="button" class="btn btn-subtle" onclick="goToStep(2)">← Back: Step 2</button>
+        <button type="button" class="btn btn-emerald" onclick="goToStep(4)">Next: Step 4 — How Much (Volume) →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 4: HOW MUCH (VOLUME SIZING)
+         ====================================================================== -->
+    <section class="step-section" id="step-4">
+      <div class="section-header-card">
+        <div>
+          <div class="section-eyebrow">Step 4 of 6 • Supply Capacity vs. Demand Reality Check</div>
+          <h2 class="section-title">Bottom-Up Export Volume Sizing &amp; Top-Down Market Share Check</h2>
+          <p class="section-desc">Calibrate weekly export dispatch and active supply weeks against total 2025 import tonnage in <strong id="step4MarketTitle">Viet Nam</strong>.</p>
+        </div>
+        <span class="badge badge-emerald" id="step4TargetBadge">Target Market: Viet Nam</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Bottom-Up Supply &amp; Capacity Inputs</span>
+            <span class="badge badge-slate">Nameplate: 150 T/mo (1,800 T/yr)</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>Weekly Export Dispatch (Metric Tons / Week)</span>
+              <span class="control-val-tag" id="volWeeklyLabel">20.0 Tons / wk</span>
+            </div>
+            <input type="range" id="volWeeklySlider" min="5" max="45" step="0.5" value="20" oninput="syncVolInputs('slider')" />
+            <div style="margin-top:0.4rem;">
+              <input type="number" id="volWeeklyInput" min="1" max="100" step="0.5" value="20" oninput="syncVolInputs('input')" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>Active Export Supply Weeks per Year</span>
+              <span class="control-val-tag" id="volWeeksLabel">50 Weeks / yr</span>
+            </div>
+            <input type="range" id="volWeeksSlider" min="12" max="52" step="1" value="50" oninput="syncVolInputs('slider')" />
+            <div style="margin-top:0.4rem;">
+              <input type="number" id="volWeeksInput" min="1" max="52" step="1" value="50" oninput="syncVolInputs('input')" />
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom:0;">
+            <div class="control-header">
+              <span>Target Realistic Market Share Ceiling (%)</span>
+              <span class="control-val-tag" id="volTargetShareLabel">5.00%</span>
+            </div>
+            <input type="range" id="volTargetShareSlider" min="0.5" max="15" step="0.25" value="5.0" oninput="syncVolInputs('slider')" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Top-Down Market Sanity Check &amp; Feasibility</span>
+            <span class="badge badge-emerald" id="volFeasibilityBadge">Realistic &amp; Achievable</span>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0.85rem;">
+            <div style="background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:0.75rem;">
+              <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Bottom-Up Year 1 Volume</div>
+              <div style="font-size:1.4rem; font-weight:800; color:var(--header-deep); margin-top:0.15rem;" id="volTotalTonsDisplay">1,000.0 Tons</div>
+              <div style="font-size:0.76rem; color:var(--text-secondary);" id="volPlantUtilDisplay">55.6% of 1,800 T/yr capacity</div>
+            </div>
+            <div style="background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:0.75rem;">
+              <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Top-Down Share Capture</div>
+              <div style="font-size:1.4rem; font-weight:800; color:var(--primary-emerald); margin-top:0.15rem;" id="volImpliedShareDisplay">4.68%</div>
+              <div style="font-size:0.76rem; color:var(--text-secondary);" id="volMarketTotalDisplay">of 21,375 Tons total imports</div>
+            </div>
+          </div>
+
+          <div id="volBenchmarkBars"></div>
+
+          <div style="margin-top:0.9rem; padding:0.8rem; background:var(--bg-subtle); border-radius:var(--radius-sm); font-size:0.8rem; color:var(--text-main);" id="volNarrativeBox">
+            <!-- Dynamic narrative populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer-nav">
+        <button type="button" class="btn btn-subtle" onclick="goToStep(3)">← Back: Step 3</button>
+        <button type="button" class="btn btn-emerald" onclick="goToStep(5)">Next: Step 5 — Money &amp; Risk →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 5: MONEY & RISK (UNIT ECONOMICS & STRESS TESTS)
+         ====================================================================== -->
+    <section class="step-section" id="step-5">
+      <div class="section-header-card">
+        <div>
+          <div class="section-eyebrow">Step 5 of 6 • Unit Economics, Break-Even &amp; Downside Resilience</div>
+          <h2 class="section-title">Year 1 Financial Model &amp; Pessimistic Stress-Test Simulator</h2>
+          <p class="section-desc">Model contribution margins, break-even thresholds, and Year 1 EBITDA across three customizable downside shocks.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <label for="fxRateInput" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">FX (₹ / USD):</label>
+          <input type="number" id="fxRateInput" value="85.5" step="0.5" min="50" max="120" style="width:82px;" oninput="recalculateAll()" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Unit Revenue, Variable Cost &amp; Annual Fixed Cost Inputs</span>
+            <span class="badge badge-emerald">USD / Metric Ton</span>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0.5rem;">
+            <div class="control-group">
+              <div class="control-header"><span>FOB Selling Price ($/Ton)</span></div>
+              <input type="number" id="pricePerTonInput" value="8200" step="50" min="1000" max="50000" oninput="recalculateAll()" />
+              <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.2rem;">2025 India→Viet Nam UV: $8,181/T</div>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><span>Active Ingredient &amp; Co-Form. ($/T)</span></div>
+              <input type="number" id="costApiInput" value="5100" step="50" min="500" max="30000" oninput="recalculateAll()" />
+              <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.2rem;">Technical AI + solvents/emulsifiers</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0.5rem;">
+            <div class="control-group">
+              <div class="control-header"><span>UN Hazmat Packaging ($/T)</span></div>
+              <input type="number" id="costPackInput" value="450" step="25" min="50" max="5000" oninput="recalculateAll()" />
+              <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.2rem;">200L UN HDPE drums &amp; palletizing</div>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><span>Inland Haulage &amp; Port/Freight ($/T)</span></div>
+              <input type="number" id="costFreightInput" value="600" step="25" min="50" max="5000" oninput="recalculateAll()" />
+              <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.2rem;">Factory → JNPT + DG ocean CIF buffer</div>
+            </div>
+          </div>
+
+          <div style="border-top:1px dashed var(--border-mid); padding-top:0.75rem; margin-top:0.35rem;">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--header-deep); margin-bottom:0.55rem;">Annual Fixed Overheads ($ USD / Year)</div>
+            <div class="grid-3" style="margin-bottom:0;">
+              <div class="control-group" style="margin-bottom:0;">
+                <div class="control-header"><span>Regulatory / Dossiers</span></div>
+                <input type="number" id="fixedRegInput" value="350000" step="10000" min="0" oninput="recalculateAll()" />
+              </div>
+              <div class="control-group" style="margin-bottom:0;">
+                <div class="control-header"><span>QA / GLP Lab</span></div>
+                <input type="number" id="fixedQaInput" value="220000" step="10000" min="0" oninput="recalculateAll()" />
+              </div>
+              <div class="control-group" style="margin-bottom:0;">
+                <div class="control-header"><span>GTM &amp; Working Cap</span></div>
+                <input type="number" id="fixedGtmInput" value="380000" step="10000" min="0" oninput="recalculateAll()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Base Case Unit Economics &amp; Break-Even Summary</span>
+            <span class="badge badge-emerald" id="finMarginBadge">25.0% Contribution Margin</span>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:0.85rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Financial Line Item</th>
+                  <th class="num">USD Value</th>
+                  <th class="num">INR Equivalent</th>
+                </tr>
+              </thead>
+              <tbody id="unitEconTableBody"></tbody>
+            </table>
+          </div>
+
+          <div style="background:var(--bg-tint-amber); border:1px solid #FDE68A; border-radius:var(--radius-sm); padding:0.75rem; font-size:0.8rem;" id="bepCalloutBox">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- PESSIMISTIC STRESS TESTS -->
+      <div class="card">
+        <div class="card-title">
+          <span>Pessimistic Stress-Test Simulator (3 Downside Scenarios)</span>
+          <span class="badge badge-coral">Feeds Worst-Case Profit KPI</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:1rem;">
+          <div style="background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:0.85rem;">
+            <div class="control-header">
+              <span>Scenario 1: Price War Drop</span>
+              <span class="control-val-tag" id="shockPriceLabel">-15%</span>
+            </div>
+            <input type="range" id="shockPriceSlider" min="5" max="35" step="1" value="15" oninput="recalculateAll()" />
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.35rem;">Chinese aggressive discounting forces FOB price reduction.</div>
+          </div>
+
+          <div style="background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:0.85rem;">
+            <div class="control-header">
+              <span>Scenario 2: Input / Freight Spike</span>
+              <span class="control-val-tag" id="shockCostLabel">+20%</span>
+            </div>
+            <input type="range" id="shockCostSlider" min="5" max="40" step="1" value="20" oninput="recalculateAll()" />
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.35rem;">Technical API &amp; Red Sea / DG container surcharge surge.</div>
+          </div>
+
+          <div style="background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:0.85rem;">
+            <div class="control-header">
+              <span>Scenario 3: Registration Delay</span>
+              <span class="control-val-tag" id="shockVolLabel">-30%</span>
+            </div>
+            <input type="range" id="shockVolSlider" min="10" max="60" step="5" value="30" oninput="recalculateAll()" />
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.35rem;">Q1–Q2 MARD/PPD registration lag cuts Year 1 shipments.</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th class="num">Volume (Tons)</th>
+                <th class="num">FOB Price ($/T)</th>
+                <th class="num">Var. Cost ($/T)</th>
+                <th class="num">CM ($/T)</th>
+                <th class="num">Break-Even (T)</th>
+                <th class="num">Year 1 EBITDA ($k)</th>
+                <th class="num">INR EBITDA (₹ Cr)</th>
+              </tr>
+            </thead>
+            <tbody id="stressTestTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-footer-nav">
+        <button type="button" class="btn btn-subtle" onclick="goToStep(4)">← Back: Step 4</button>
+        <button type="button" class="btn btn-emerald" onclick="goToStep(6)">Next: Step 6 — Market Access &amp; Plan →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 6: MARKET ACCESS & EXECUTION
+         ====================================================================== -->
+    <section class="step-section" id="step-6">
+      <div class="section-header-card">
+        <div>
+          <div class="section-eyebrow">Step 6 of 6 • Tariffs, Non-Tariff Measures, Logistics &amp; Contingencies</div>
+          <h2 class="section-title">Market Access &amp; Execution Playbook: <span id="step6HeaderCountry">Viet Nam</span></h2>
+          <p class="section-desc">Synced automatically to your #1 Chosen Market from Step 3 (or switch below to inspect any of the 5 candidate countries).</p>
+        </div>
+        <div style="min-width:210px;">
+          <label for="step6CountrySelect" style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; display:block; margin-bottom:0.2rem;">Inspect Market Access For:</label>
+          <select id="step6CountrySelect" onchange="renderStep6(this.value)"></select>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">
+            <span>Tariff Benchmark (India vs. Rivals)</span>
+            <span class="badge badge-emerald" id="s6SubheadBadge">3808911000</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Origin</th>
+                  <th>MFN Duty</th>
+                  <th>Pref. Duty</th>
+                </tr>
+              </thead>
+              <tbody id="s6TariffBody"></tbody>
+            </table>
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.65rem;" id="s6TariffNote"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Trade Remedies &amp; Total NTM Load</span>
+            <span class="badge badge-emerald" id="s6RemedyBadge">Remedies: No</span>
+          </div>
+          <div style="display:flex; align-items:baseline; gap:0.75rem; margin:0.4rem 0 0.75rem;">
+            <div style="font-size:2.1rem; font-weight:800; color:var(--header-deep);" id="s6NtmCount">42</div>
+            <div style="font-size:0.82rem; color:var(--text-secondary);">Total MacMap Regulatory Measures (SPS, TBT, Licensing &amp; Customs)</div>
+          </div>
+          <div style="background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:0.7rem; font-size:0.79rem;" id="s6RemedyDetail"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Maritime Corridor &amp; Hazmat Protocol</span>
+            <span class="badge badge-amber">IMDG Class 6.1 / 2.1</span>
+          </div>
+          <div style="font-size:0.82rem; color:var(--text-main); line-height:1.55;" id="s6LogisticsDetail"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Top 3 Non-Tariff Measures (SPS, TBT &amp; Licensing Hurdles)</span>
+            <span class="badge badge-slate">Mandatory Pre-Clearance</span>
+          </div>
+          <div id="s6TopNtmsList" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Interactive Border &amp; Compliance Readiness Checklist</span>
+            <span class="badge badge-emerald" id="readinessScoreBadge">Readiness: 33% (2/6)</span>
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.7rem;">Check off completed pre-shipment regulatory and DG milestones:</p>
+          <div id="readinessChecklist" style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.81rem;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Key Export Risks &amp; Actionable Contingency Matrix</span>
+          <span class="badge badge-coral">Operational Risk Mitigation</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Risk Factor</th>
+                <th>Commercial / Operational Impact</th>
+                <th>Primary Mitigation &amp; Contingency Plan</th>
+              </tr>
+            </thead>
+            <tbody id="s6RiskMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-footer-nav">
+        <button type="button" class="btn btn-subtle" onclick="goToStep(5)">← Back: Step 5</button>
+        <button type="button" class="btn btn-emerald" onclick="goToStep(1)">↻ Review from Step 1</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       DATA CONSTANTS GUIDE MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="dataGuideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:0.75rem; margin-bottom:0.85rem;">
+        <h3 id="modalTitle" style="font-size:1.1rem; font-weight:800; color:var(--header-deep);">Data Grounding &amp; Customizing <code>TRADE_DATA</code></h3>
+        <button type="button" class="btn btn-subtle btn-sm" id="btnCloseModal">Close ✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-secondary);">
+        All 2025 ITC Trade Map and ITC MacMap figures are isolated inside a single configuration object named <code>TRADE_DATA</code> at the top of the <code>&lt;script&gt;</code> block. Search for <code>// REPLACE WITH TRADE MAP / MACMAP DATA</code> in <code>index.html</code> to update any market, tariff, or competitor metric without touching the calculation engine.
+      </p>
+      <pre class="code-snippet">const TRADE_DATA = {
+  // REPLACE WITH TRADE MAP / MACMAP DATA: Global & India 2025 Aggregates
+  world: { hs380891ExportsK: 11305403, totalMerchandiseExportsK: 25470867151, weightedAvgUnitValue: 8515 },
+  india: {
+    hs380891ExportsK: 1462756,
+    quantityTons: 163440,
+    tradeBalanceK: 899134,
+    globalSharePct: 12.94,
+    globalRank: 2,
+    growth5YPct: -5,
+    growth2YPct: 3,
+    unitValue: 8950,
+    totalMerchandiseExportsK: 446551641
+  },
+  // REPLACE WITH TRADE MAP / MACMAP DATA: 5 Candidate Importing Markets
+  markets: [ ... ]
+};</pre>
+      <p style="font-size:0.8rem; color:var(--text-muted);">
+        <strong>GitHub Pages Deployment:</strong> Commit this single <code>index.html</code> file to any GitHub repository and enable GitHub Pages (<em>Settings → Pages → Deploy from main branch</em>). Zero external libraries or backend servers are required.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CLIENT-SIDE DATA CONFIGURATION & SIMULATION ENGINE
+       ======================================================================== -->
+  <script>
+    /* ==========================================================================
+       MODULAR DATA CONFIGURATION (2025 ITC TRADE MAP & MACMAP VERIFIED DATA)
+       ========================================================================== */
+    const TRADE_DATA = {
+      // REPLACE WITH TRADE MAP / MACMAP DATA: Product Metadata & SKU Specifications
+      product: {
+        hsCode: "380891",
+        officialTitle: "Insecticides, put up in forms or packings for retail sale or as preparations or articles (excl. goods of subheadings 3808.52 to 3808.69)",
+        skus: {
+          formulated: {
+            name: "Formulated Crop-Protection & Public-Health Insecticides (EC / SC / WP)",
+            typicalActives: "Pyrethroids (Lambda-cyhalothrin, Cypermethrin), Neonicotinoids (Imidacloprid), Carbamates",
+            packaging: "1L / 5L UN-certified co-extruded HDPE bottles in 4G fiberboard cartons; 200L UN 1H1 HDPE drums",
+            hazmatClass: "IMDG Class 6.1 (Toxic Liquid, Organic, N.O.S.) or Class 2.1 (Aerosols)",
+            shelfLifeAndQa: "24-month stability; batch Certificate of Analysis (CoA), GLP toxicity dossier & GHS SDS",
+            targetPriceBand: "$8,000 – $11,500 / Metric Ton FOB"
+          },
+          intermediate: {
+            name: "Technical-Grade Intermediate Preparations & Concentrates",
+            typicalActives: "2-(methylpropyl-phenol methylcarbamate) intermediates, technical pyrethroid concentrates",
+            packaging: "200L UN-approved lacquered steel or HM-HDPE drums, palletized & shrink-wrapped (16 MT / 20' FCL)",
+            hazmatClass: "IMDG Class 6.1, Packing Group II / III (UN 2902 / UN 3082)",
+            shelfLifeAndQa: "36-month shelf life; >=95% active purity assay, Certificate of Free Sale (CFS) & AIFTA CoO",
+            targetPriceBand: "$6,800 – $8,800 / Metric Ton FOB"
+          }
+        }
+      },
+
+      // REPLACE WITH TRADE MAP / MACMAP DATA: World & India 2025 Export Benchmarks
+      world: {
+        hs380891ExportsK: 11305403,
+        totalMerchandiseExportsK: 25470867151,
+        weightedAvgUnitValue: 8515
+      },
+      india: {
+        hs380891ExportsK: 1462756,
+        quantityTons: 163440,
+        tradeBalanceK: 899134,
+        globalSharePct: 12.94,
+        globalRank: 2,
+        growth5YPct: -5,
+        growth2YPct: 3,
+        unitValue: 8950,
+        totalMerchandiseExportsK: 446551641
+      },
+
+      // REPLACE WITH TRADE MAP / MACMAP DATA: Top 3 Global Rival Exporters (2025)
+      rivals: [
+        {
+          name: "China",
+          rank: 1,
+          exportsK: 2550794,
+          globalSharePct: 22.56,
+          growth5YPct: 10,
+          unitValue: 3797,
+          rca: 1.52,
+          esiPct: 61.67,
+          overlapNote: "High overlap (61.7% ESI): Heavy shared reliance on Brazil (29.7% overlap), Viet Nam, Nigeria & Indonesia; competes on low-cost bulk technicals."
+        },
+        {
+          name: "United States",
+          rank: 3,
+          exportsK: 1326940,
+          globalSharePct: 11.74,
+          growth5YPct: -4,
+          unitValue: 26536,
+          rca: 1.37,
+          esiPct: 44.11,
+          overlapNote: "Moderate overlap (44.1% ESI): Overlaps in Brazil (22.0% US share) & Indonesia, but heavily anchored in USMCA (Canada & Mexico)."
+        },
+        {
+          name: "Germany",
+          rank: 4,
+          exportsK: 827588,
+          globalSharePct: 7.32,
+          growth5YPct: 3,
+          unitValue: 40272,
+          rca: 1.06,
+          esiPct: 28.37,
+          overlapNote: "Low overlap (28.4% ESI): Focused on high-margin proprietary formulations for intra-EU markets and the USA."
+        }
+      ],
+
+      // REPLACE WITH TRADE MAP / MACMAP DATA: 5 Candidate Importing Markets
+      markets: [
+        {
+          id: "vietnam",
+          name: "Viet Nam",
+          globalImportRank: 6,
+          imports2025K: 333764,
+          importTons: 21375,
+          importUnitValue: 15615,
+          growth5YPct: 5,
+          growth2YPct: 2,
+          indiaExportsK: 58127,
+          indiaExportTons: 7105,
+          indiaExportUV: 8181,
+          indiaPartnerSharePct: 19.27,
+          macmapSubhead: "3808911000",
+          macmapDesc: "Intermediate preparations containing 2-(methylpropyl-phenol methylcarbamate)",
+          indiaMfnDuty: "0.00% MFN",
+          indiaPrefDuty: "0.00% (AIFTA)",
+          rival1Name: "China",
+          rival1Duty: "0.00% MFN / ACFTA",
+          rival2Name: "United States",
+          rival2Duty: "0.00% MFN",
+          tariffNote: "Full 0.00% tariff parity with China and USA under MFN and ASEAN-India FTA (AIFTA Form AI). Verify 8-/10-digit code for retail formulations (3%–5% MFN, 0% AIFTA).",
+          tradeRemedies: "No",
+          remedyDetail: "No active anti-dumping, countervailing, or safeguard measures apply to Indian HS 380891 exports into Viet Nam.",
+          totalNtms: 42,
+          topNtms: [
+            {
+              pillar: "1. Non-Automatic Import Licensing & Registration",
+              detail: "Mandatory pre-market pesticide registration & Certificate of Free Sale (CFS) with MARD / Plant Protection Department (PPD) under Circular 21/2015/TT-BNNPTNT."
+            },
+            {
+              pillar: "2. Sanitary & Phytosanitary (SPS) Standards",
+              detail: "Strict Maximum Residue Limits (MRLs) on rice/horticulture, GLP acute/chronic toxicology dossiers, and bans on WHO Class Ia/Ib hazardous actives."
+            },
+            {
+              pillar: "3. Technical Barriers to Trade (TBT)",
+              detail: "GHS hazard pictograms, mandatory Vietnamese-language SDS and retail labels, plus port-of-entry Certificate of Analysis (CoA) batch inspection."
+            }
+          ],
+          logistics: {
+            corridor: "Nhava Sheva (JNPT) / Mundra → Cat Lai (HCMC) or Hai Phong",
+            transitDays: "12–16 days direct feeder/mainline",
+            incoterm: "CIF Cat Lai (retains control of DG vessel slots & marine insurance)",
+            hazmat: "IMDG Class 6.1 (Toxic) / Class 2.1 (Aerosols) in UN-certified drums"
+          },
+          baseScores: { size: 3.0, growth: 4.5, unitVal: 4.5, indiaShare: 5.0, tariffAccess: 5.0, ntmEase: 2.0 },
+          risks: [
+            {
+              risk: "MARD / PPD Registration Lead-Time Lag (42 NTMs; 12–18 mo)",
+              impact: "Delays direct branded launches in Q1–Q2, threatening a 30% Year 1 shipment shortfall.",
+              mitigation: "Execute toll-manufacturing / co-labeling under a Tier-1 Vietnamese distributor's existing active registration in H1 while proprietary dossiers clear."
+            },
+            {
+              risk: "Chinese Price Dumping ($3,797/T avg; 61.7% ESI)",
+              impact: "Compresses FOB realizations by 10%–15% on commoditized active ingredients.",
+              mitigation: "Anchor product mix in value-engineered formulated SKUs ($8,200/T tier) backed by GLP field-efficacy data rather than bulk technicals."
+            },
+            {
+              risk: "8-/10-Digit Subheading Shift or Port CoA Hold",
+              impact: "Unexpected MFN duty reclassification or customs demurrage at Cat Lai.",
+              mitigation: "Obtain Vietnam Customs Binding Tariff Information (BTI) pre-shipment plus independent SGS pre-shipment batch CoA verification."
+            }
+          ]
+        },
+        {
+          id: "brazil",
+          name: "Brazil",
+          globalImportRank: 1,
+          imports2025K: 1360941,
+          importTons: 139194,
+          importUnitValue: 9777,
+          growth5YPct: -7,
+          growth2YPct: 2,
+          indiaExportsK: 619037,
+          indiaExportTons: 54553,
+          indiaExportUV: 11347,
+          indiaPartnerSharePct: 14.10,
+          macmapSubhead: "38089111",
+          macmapDesc: "Household/sanitation preparations containing bromomethane or bromochloromethane",
+          indiaMfnDuty: "12.60% MFN",
+          indiaPrefDuty: "No Pref. (12.60%)",
+          rival1Name: "China",
+          rival1Duty: "12.60% MFN",
+          rival2Name: "United States",
+          rival2Duty: "12.60% MFN",
+          tariffNote: "12.60% MFN duty applies equally to India, China, and USA (no India-MERCOSUR tariff preference on this subheading; MERCOSUR intra-bloc rivals enter at 0%).",
+          tradeRemedies: "No",
+          remedyDetail: "No active trade remedies flagged on HS 38089111, though Brazil imposes strict agrochemical import licensing.",
+          totalNtms: 23,
+          topNtms: [
+            {
+              pillar: "1. Tri-Agency Agrochemical Registration (MAPA / ANVISA / IBAMA)",
+              detail: "Mandatory agronomic, toxicological, and environmental evaluation before commercial import authorization."
+            },
+            {
+              pillar: "2. Sanitary & Phytosanitary (SPS) Residue & Purity Controls",
+              detail: "Strict impurity profile equivalence testing against registered reference technicals."
+            },
+            {
+              pillar: "3. Technical Barriers to Trade (TBT) Portuguese Labeling",
+              detail: "ABNT NBR 14725 GHS Portuguese safety data sheets, triple-rinse packaging rules, and INPEV empty-container reverse logistics."
+            }
+          ],
+          logistics: {
+            corridor: "Nhava Sheva (JNPT) → Port of Santos (São Paulo)",
+            transitDays: "28–35 days transshipment / direct service",
+            incoterm: "CIF Santos with extended 21-day free detention at destination",
+            hazmat: "IMDG Class 6.1 / Class 9 Environmentally Hazardous Substance"
+          },
+          baseScores: { size: 5.0, growth: 1.5, unitVal: 3.0, indiaShare: 4.5, tariffAccess: 2.0, ntmEase: 4.5 },
+          risks: [
+            {
+              risk: "12.60% MFN Tariff Erosion & Working Capital Lock-Up",
+              impact: "High upfront import duty plus 35-day ocean transit strains cash conversion cycle.",
+              mitigation: "Position Brazil as Phase 2 scale expansion; negotiate irrevocable LC at sight or supply via local bonded formulators."
+            },
+            {
+              risk: "Multi-Year ANVISA/MAPA Dossier Timelines",
+              impact: "Proprietary formulation approvals can take 24–36 months.",
+              mitigation: "Supply technical-grade equivalents under Brazil's Law 14.785/2023 streamlined equivalence pathway."
+            },
+            {
+              risk: "BRL Currency Volatility",
+              impact: "Brazilian Real depreciation reduces local distributor purchasing power in USD.",
+              mitigation: "Price contracts strictly in USD with seasonal crop-barter hedge clauses."
+            }
+          ]
+        },
+        {
+          id: "usa",
+          name: "United States",
+          globalImportRank: 3,
+          imports2025K: 446548,
+          importTons: 50446,
+          importUnitValue: 8852,
+          growth5YPct: 1,
+          growth2YPct: -6,
+          indiaExportsK: 127277,
+          indiaExportTons: 8867,
+          indiaExportUV: 14354,
+          indiaPartnerSharePct: 12.03,
+          macmapSubhead: "38089110",
+          macmapDesc: "Fly ribbons (ribbon fly catchers), put up in packings for retail sale",
+          indiaMfnDuty: "2.80% MFN",
+          indiaPrefDuty: "2.80% (No GSP)",
+          rival1Name: "China",
+          rival1Duty: "2.80% + Sec. 301 (25%)",
+          rival2Name: "Germany",
+          rival2Duty: "2.80% MFN",
+          tariffNote: "India enjoys a major ~25% landed-tariff advantage over China due to US Section 301 tariffs on Chinese chemical preparations.",
+          tradeRemedies: "Yes",
+          remedyDetail: "ALERT: Active trade remedy flag captured on MacMap subheading 38089110. Requires CBP & DOC scope ruling before shipping.",
+          totalNtms: 29,
+          topNtms: [
+            {
+              pillar: "1. US EPA FIFRA Registration & Notice of Arrival (Form 3540-1)",
+              detail: "Every pesticide device or formulation requires EPA Establishment Number and pre-arrival EPA Form 3540-1 filing."
+            },
+            {
+              pillar: "2. Sanitary & Phytosanitary (SPS) Tolerance Rules",
+              detail: "40 CFR Part 180 pesticide residue tolerances enforced at border by FDA and USDA."
+            },
+            {
+              pillar: "3. Technical Barriers to Trade (TBT) HazCom & Child-Resistant Packaging",
+              detail: "OSHA HazCom 2012 GHS labeling and EPA child-resistant packaging (CRP) certification for retail SKUs."
+            }
+          ],
+          logistics: {
+            corridor: "Mundra / Nhava Sheva (JNPT) → Newark (NJ) or Houston (TX)",
+            transitDays: "26–32 days direct container service",
+            incoterm: "DDP / CIF US Port with US Customs Continuous Bond",
+            hazmat: "US DOT 49 CFR + IMDG Class 6.1 / 2.1 compliant placarding"
+          },
+          baseScores: { size: 4.0, growth: 3.0, unitVal: 2.5, indiaShare: 4.0, tariffAccess: 2.5, ntmEase: 3.5 },
+          risks: [
+            {
+              risk: "Active Trade Remedies Flag on Subheading 38089110",
+              impact: "Potential AD/CVD cash deposit exposure if product falls within covered scope.",
+              mitigation: "Obtain formal US CBP scope ruling and shift SKU classification to non-remedy 10-digit HTSUS lines."
+            },
+            {
+              risk: "US EPA FIFRA Stop-Sale Orders",
+              impact: "Immediate port detention if EPA Establishment Number or label claims deviate.",
+              mitigation: "Retain US FIFRA regulatory agent to pre-audit master labels prior to container stuffing."
+            },
+            {
+              risk: "High Product Liability Litigation Exposure",
+              impact: "Strict US tort liability on household/retail insecticides.",
+              mitigation: "Carry $5M global product liability insurance and supply bulk technicals to EPA-registered formulators."
+            }
+          ]
+        },
+        {
+          id: "france",
+          name: "France",
+          globalImportRank: 4,
+          imports2025K: 418172,
+          importTons: 25283,
+          importUnitValue: 16540,
+          growth5YPct: -1,
+          growth2YPct: -11,
+          indiaExportsK: 13484,
+          indiaExportTons: 776,
+          indiaExportUV: 17376,
+          indiaPartnerSharePct: 0.56,
+          macmapSubhead: "3808911010",
+          macmapDesc: "Pyrethroid technical aerosols containing HFCs with GWP >= 150",
+          indiaMfnDuty: "6.00% MFN",
+          indiaPrefDuty: "0.00% Pref (EU GSP)",
+          rival1Name: "Germany",
+          rival1Duty: "0.00% Intra-EU",
+          rival2Name: "China",
+          rival2Duty: "6.00% MFN",
+          tariffNote: "India qualifies for 0.00% preferential duty under EU GSP (subject to REX self-certification), outperforming China's 6.00% MFN rate.",
+          tradeRemedies: "No",
+          remedyDetail: "No EU anti-dumping or countervailing duties active on HS 3808911010.",
+          totalNtms: 31,
+          topNtms: [
+            {
+              pillar: "1. EU Biocidal Products Regulation (BPR) / Reg. (EC) 1107/2009",
+              detail: "Mandatory active-substance approval on EU Union List and national ANSES product authorization in France."
+            },
+            {
+              pillar: "2. Sanitary & Phytosanitary (SPS) Green Deal MRL Reductions",
+              detail: "Near-zero default MRLs (0.01 mg/kg) for non-EU approved molecules and strict bee-toxicity restrictions."
+            },
+            {
+              pillar: "3. Technical Barriers to Trade (TBT) EU REACH, CLP & F-Gas Ban",
+              detail: "REACH Only Representative (OR) registration, Poison Centre Notification (PCN/UFI), and EU F-Gas restrictions on HFCs (GWP >= 150)."
+            }
+          ],
+          logistics: {
+            corridor: "Nhava Sheva (JNPT) → Le Havre or Fos-sur-Mer",
+            transitDays: "21–25 days via Suez / Mediterranean",
+            incoterm: "CIF Le Havre with EU REX Statement on Origin",
+            hazmat: "ADR / IMDG Class 6.1 & EU CLP harmonized hazard labeling"
+          },
+          baseScores: { size: 3.5, growth: 2.5, unitVal: 5.0, indiaShare: 1.5, tariffAccess: 3.5, ntmEase: 3.0 },
+          risks: [
+            {
+              risk: "EU BPR / ANSES Authorization Barrier (<0.6% Indian Share)",
+              impact: "Blocked market entry without Letter of Access (LoA) to EU Article 95 active-substance dossiers.",
+              mitigation: "Partner with EU Article 95 listed suppliers or focus on non-agricultural biocidal actives with existing LoAs."
+            },
+            {
+              risk: "EU F-Gas Regulation Phase-Down on HFC Aerosols",
+              impact: "Quota penalties on technical aerosols with GWP >= 150.",
+              mitigation: "Reformulate aerosol propellants to HFO-1234ze or hydrocarbon blends."
+            },
+            {
+              risk: "CBAM / EU Corporate Sustainability Due Diligence",
+              impact: "Heightened audit scrutiny on Indian chemical plant effluent and ETP compliance.",
+              mitigation: "Maintain ISO 14001 and EcoVadis silver/gold sustainability certification."
+            }
+          ]
+        },
+        {
+          id: "italy",
+          name: "Italy",
+          globalImportRank: 5,
+          imports2025K: 355624,
+          importTons: 36741,
+          importUnitValue: 9679,
+          growth5YPct: 5,
+          growth2YPct: 25,
+          indiaExportsK: 4588,
+          indiaExportTons: 265,
+          indiaExportUV: 17313,
+          indiaPartnerSharePct: 0.41,
+          macmapSubhead: "3808911010",
+          macmapDesc: "Pyrethroid technical aerosols containing HFCs with GWP >= 150",
+          indiaMfnDuty: "6.00% MFN",
+          indiaPrefDuty: "0.00% Pref (EU GSP)",
+          rival1Name: "Germany",
+          rival1Duty: "0.00% Intra-EU",
+          rival2Name: "China",
+          rival2Duty: "6.00% MFN",
+          tariffNote: "0.00% EU GSP preferential rate gives India a 6.00% tariff edge over China, matching intra-EU rivals on customs duty.",
+          tradeRemedies: "No",
+          remedyDetail: "No active trade remedies on HS 3808911010 in Italy / European Union.",
+          totalNtms: 31,
+          topNtms: [
+            {
+              pillar: "1. Italian Ministry of Health / EU BPR Authorization",
+              detail: "National authorization required for Presidi Medico-Chirurgici (PMC) and EU BPR biocidal products."
+            },
+            {
+              pillar: "2. Sanitary & Phytosanitary (SPS) Mediterranean Crop MRLs",
+              detail: "Strict EFSA MRL enforcement on grapes, olives, citrus, and specialty horticulture."
+            },
+            {
+              pillar: "3. Technical Barriers to Trade (TBT) Italian CLP, UFI & CONAI Packaging",
+              detail: "Mandatory Italian-language CLP labels, UFI poison-center codes, and CONAI environmental packaging tax compliance."
+            }
+          ],
+          logistics: {
+            corridor: "Nhava Sheva (JNPT) → Genoa or La Spezia",
+            transitDays: "18–22 days direct Mediterranean service",
+            incoterm: "CIF Genoa with EU REX Origin Declaration",
+            hazmat: "IMDG / ADR Class 6.1 & Italian CLP packaging compliance"
+          },
+          baseScores: { size: 3.0, growth: 4.5, unitVal: 3.0, indiaShare: 1.0, tariffAccess: 3.5, ntmEase: 3.0 },
+          risks: [
+            {
+              risk: "Low Existing Indian Channel Footprint (0.41% Share)",
+              impact: "High customer acquisition cost to displace entrenched intra-EU formulators.",
+              mitigation: "Target northern Italian specialty formulators (Lombardy/Veneto) for private-label contract supply."
+            },
+            {
+              risk: "EU Article 95 Active Substance Data Cost",
+              impact: "High upfront data-compensation fees for EU-approved actives.",
+              mitigation: "Defer Italy to Phase 3 after cash flows from Viet Nam and Brazil fund EU dossier co-investment."
+            },
+            {
+              risk: "Port Inspection Delays on DG Containers",
+              impact: "Random Italian customs chemical sampling delays clearance by 7–10 days.",
+              mitigation: "Pre-lodge EUR/REX and Italian SDS documentation 5 days prior to vessel arrival."
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       APPLICATION STATE & FORMATTERS
+       ========================================================================== */
+    let currentStep = 1;
+    let showAllMode = false;
+    let activeSku = "formulated";
+    let chosenMarket = TRADE_DATA.markets[0];
+    let checklistState = [true, true, false, false, false, false];
+
+    const COMPLIANCE_ITEMS = [
+      "HS 8-/10-digit national tariff classification verified (Binding Tariff Ruling)",
+      "Active ingredient verified free of WHO Class Ia/Ib or importing-country bans",
+      "Certificate of Free Sale (CFS) & GLP toxicology summary compiled",
+      "UN-certified hazmat packaging (IMDG Class 6.1/2.1) & GHS local-language SDS ready",
+      "Preferential Certificate of Origin (AIFTA Form AI / REX) workflow established",
+      "Pre-shipment SGS third-party batch Certificate of Analysis (CoA) booked"
+    ];
+
+    function fmtMoneyK(valK) {
+      if (Math.abs(valK) >= 1000000) return "$" + (valK / 1000000).toFixed(2) + "B";
+      if (Math.abs(valK) >= 1000) return "$" + (valK / 1000).toFixed(2) + "M";
+      return "$" + Math.round(valK).toLocaleString() + "k";
+    }
+
+    function fmtUsdExact(val) {
+      const sign = val < 0 ? "-" : "";
+      const abs = Math.abs(val);
+      if (abs >= 1000000) return sign + "$" + (abs / 1000000).toFixed(2) + "M";
+      if (abs >= 1000) return sign + "$" + Math.round(abs / 1000).toLocaleString() + "k";
+      return sign + "$" + Math.round(abs).toLocaleString();
+    }
+
+    function fmtInrCrores(usdVal, fx) {
+      const inr = usdVal * fx;
+      const crores = inr / 10000000;
+      const sign = crores > 0 ? "+" : "";
+      return sign + "₹" + crores.toFixed(2) + " Cr";
+    }
+
+    /* ==========================================================================
+       NAVIGATION & STEP SWITCHING
+       ========================================================================== */
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      showAllMode = false;
+      document.getElementById("btnShowAll").textContent = "Show All Steps";
+
+      document.querySelectorAll(".step-tab").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.step) === stepNum);
+      });
+
+      document.querySelectorAll(".step-section").forEach(sec => {
+        sec.classList.toggle("visible", sec.id === `step-${stepNum}`);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("stepTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest(".step-tab");
+      if (tab) goToStep(Number(tab.dataset.step));
+    });
+
+    document.getElementById("btnShowAll").addEventListener("click", () => {
+      showAllMode = !showAllMode;
+      const btn = document.getElementById("btnShowAll");
+      if (showAllMode) {
+        btn.textContent = "Single-Step View";
+        document.querySelectorAll(".step-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".step-section").forEach(s => s.classList.add("visible"));
+      } else {
+        goToStep(currentStep);
+      }
+    });
+
+    /* ==========================================================================
+       STEP 1 RENDERING: SKU TOGGLE & TARIFF CROSS-REFERENCE
+       ========================================================================== */
+    function renderStep1() {
+      const sku = TRADE_DATA.product.skus[activeSku];
+      document.getElementById("skuFormulatedBtn").classList.toggle("active", activeSku === "formulated");
+      document.getElementById("skuIntermediateBtn").classList.toggle("active", activeSku === "intermediate");
+
+      document.getElementById("skuSpecPanel").innerHTML = `
+        <div style="font-weight:800; color:var(--header-deep); font-size:0.9rem; margin-bottom:0.45rem;">${sku.name}</div>
+        <div style="display:grid; grid-template-columns: 140px 1fr; gap:0.35rem 0.6rem; font-size:0.8rem;">
+          <div style="color:var(--text-muted); font-weight:700;">Active Chemistry:</div><div>${sku.typicalActives}</div>
+          <div style="color:var(--text-muted); font-weight:700;">Export Packaging:</div><div>${sku.packaging}</div>
+          <div style="color:var(--text-muted); font-weight:700;">Hazmat / DG Class:</div><div><span class="badge badge-amber">${sku.hazmatClass}</span></div>
+          <div style="color:var(--text-muted); font-weight:700;">QA &amp; Shelf Life:</div><div>${sku.shelfLifeAndQa}</div>
+          <div style="color:var(--text-muted); font-weight:700;">FOB Price Band:</div><div style="font-weight:700; color:var(--primary-emerald);">${sku.targetPriceBand}</div>
+        </div>
+      `;
+
+      const tbody = document.getElementById("step1TariffTable");
+      tbody.innerHTML = TRADE_DATA.markets.map(m => `
+        <tr>
+          <td><strong>${m.name}</strong> <span style="color:var(--text-muted); font-size:0.75rem;">(#${m.globalImportRank})</span></td>
+          <td class="mono"><strong>${m.macmapSubhead}</strong></td>
+          <td>${m.macmapDesc}</td>
+          <td class="num"><strong>${m.indiaMfnDuty}</strong></td>
+          <td>${m.tradeRemedies === "Yes" ? '<span class="badge badge-coral">Yes (Alert)</span>' : '<span class="badge badge-emerald">No</span>'}</td>
+          <td class="num">${m.totalNtms}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("skuFormulatedBtn").addEventListener("click", () => { activeSku = "formulated"; renderStep1(); });
+    document.getElementById("skuIntermediateBtn").addEventListener("click", () => { activeSku = "intermediate"; renderStep1(); });
+
+    /* ==========================================================================
+       STEP 2 RENDERING: RCA, UNIT VALUE BARS & RIVAL ESI TABLE
+       ========================================================================== */
+    function renderStep2() {
+      const indiaShareOfIndia = TRADE_DATA.india.hs380891ExportsK / TRADE_DATA.india.totalMerchandiseExportsK;
+      const worldShareOfWorld = TRADE_DATA.world.hs380891ExportsK / TRADE_DATA.world.totalMerchandiseExportsK;
+      const indiaRca = indiaShareOfIndia / worldShareOfWorld;
+      document.getElementById("step2RcaDisplay").textContent = indiaRca.toFixed(2);
+
+      const rcaEntities = [
+        { name: "India (#2 Exporter)", val: Number(indiaRca.toFixed(2)), color: "var(--primary-emerald)" },
+        { name: "China (#1 Exporter)", val: 1.52, color: "var(--accent-amber)" },
+        { name: "United States (#3 Exporter)", val: 1.37, color: "#64748B" },
+        { name: "Germany (#4 Exporter)", val: 1.06, color: "#94A3B8" }
+      ];
+
+      document.getElementById("rcaBarsContainer").innerHTML = rcaEntities.map(e => `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>${e.name}</span>
+            <span class="mono" style="font-weight:800;">${e.val.toFixed(2)}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${Math.min(100, (e.val / 8.0) * 100)}%; background:${e.color};"></div>
+          </div>
+        </div>
+      `).join("");
+
+      const uvEntities = [
+        { name: "China (Bulk Technicals)", val: 3797, color: "var(--accent-amber)" },
+        { name: "World Weighted Average", val: TRADE_DATA.world.weightedAvgUnitValue, color: "#475569" },
+        { name: "India (Mid-Tier Sweet Spot)", val: TRADE_DATA.india.unitValue, color: "var(--primary-emerald)" },
+        { name: "United States (Specialty)", val: 26536, color: "#64748B" },
+        { name: "Germany (High-End Formulations)", val: 40272, color: "#94A3B8" }
+      ];
+
+      document.getElementById("unitValueBarsContainer").innerHTML = uvEntities.map(e => `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>${e.name}</span>
+            <span class="mono" style="font-weight:800;">$${e.val.toLocaleString()} / Ton</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${Math.min(100, (e.val / 42000) * 100)}%; background:${e.color};"></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("rivalsTableBody").innerHTML = TRADE_DATA.rivals.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong> <span class="badge badge-slate">#${r.rank}</span></td>
+          <td class="num">$${r.exportsK.toLocaleString()}</td>
+          <td class="num">${r.globalSharePct.toFixed(2)}%</td>
+          <td class="num" style="color:${r.growth5YPct >= 0 ? 'var(--primary-emerald)' : 'var(--accent-coral)'}; font-weight:700;">${r.growth5YPct > 0 ? '+' : ''}${r.growth5YPct}%</td>
+          <td class="num">$${r.unitValue.toLocaleString()}</td>
+          <td class="num">${r.rca.toFixed(2)}</td>
+          <td class="num"><strong>${r.esiPct.toFixed(2)}%</strong></td>
+          <td style="font-size:0.78rem; color:var(--text-secondary);">${r.overlapNote}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* ==========================================================================
+       STEP 3 PRESETS & SCORING ENGINE
+       ========================================================================== */
+    function applyWeightPreset(type) {
+      const presets = {
+        balanced: [25, 20, 15, 15, 15, 10],
+        growth: [15, 30, 15, 10, 20, 10],
+        scale: [40, 10, 10, 25, 5, 10]
+      };
+      const p = presets[type] || presets.balanced;
+      document.getElementById("wSliderSize").value = p[0];
+      document.getElementById("wSliderGrowth").value = p[1];
+      document.getElementById("wSliderUnitVal").value = p[2];
+      document.getElementById("wSliderIndiaShare").value = p[3];
+      document.getElementById("wSliderTariff").value = p[4];
+      document.getElementById("wSliderNtm").value = p[5];
+      recalculateAll();
+    }
+
+    /* ==========================================================================
+       STEP 4 INPUT SYNCHRONIZATION
+       ========================================================================== */
+    function syncVolInputs(source) {
+      if (source === "slider") {
+        document.getElementById("volWeeklyInput").value = document.getElementById("volWeeklySlider").value;
+        document.getElementById("volWeeksInput").value = document.getElementById("volWeeksSlider").value;
+      } else {
+        document.getElementById("volWeeklySlider").value = Math.min(45, Math.max(5, Number(document.getElementById("volWeeklyInput").value) || 0));
+        document.getElementById("volWeeksSlider").value = Math.min(52, Math.max(12, Number(document.getElementById("volWeeksInput").value) || 0));
+      }
+      recalculateAll();
+    }
+
+    /* ==========================================================================
+       STEP 6 RENDERING (MARKET ACCESS & EXECUTION)
+       ========================================================================== */
+    function populateStep6Dropdown() {
+      const sel = document.getElementById("step6CountrySelect");
+      sel.innerHTML = TRADE_DATA.markets.map(m => `<option value="${m.id}">${m.name} (Import Rank #${m.globalImportRank})</option>`).join("");
+    }
+
+    function renderStep6(marketId) {
+      const m = TRADE_DATA.markets.find(item => item.id === marketId) || chosenMarket;
+      document.getElementById("step6CountrySelect").value = m.id;
+      document.getElementById("step6HeaderCountry").textContent = m.name;
+      document.getElementById("s6SubheadBadge").textContent = "HS " + m.macmapSubhead;
+
+      document.getElementById("s6TariffBody").innerHTML = `
+        <tr class="highlight-row">
+          <td><strong>India (Exporter)</strong></td>
+          <td>${m.indiaMfnDuty}</td>
+          <td><strong>${m.indiaPrefDuty}</strong></td>
+        </tr>
+        <tr>
+          <td>${m.rival1Name} (Rival 1)</td>
+          <td>${m.rival1Duty}</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>${m.rival2Name} (Rival 2)</td>
+          <td>${m.rival2Duty}</td>
+          <td>—</td>
+        </tr>
+      `;
+      document.getElementById("s6TariffNote").textContent = m.tariffNote;
+
+      const remBadge = document.getElementById("s6RemedyBadge");
+      remBadge.textContent = `Remedies: ${m.tradeRemedies}`;
+      remBadge.className = `badge ${m.tradeRemedies === "Yes" ? "badge-coral" : "badge-emerald"}`;
+
+      document.getElementById("s6NtmCount").textContent = m.totalNtms;
+      document.getElementById("s6RemedyDetail").innerHTML = `<strong>Trade Remedy Status:</strong> ${m.remedyDetail}`;
+
+      document.getElementById("s6LogisticsDetail").innerHTML = `
+        <div style="margin-bottom:0.4rem;"><strong>Corridor:</strong> ${m.logistics.corridor}</div>
+        <div style="margin-bottom:0.4rem;"><strong>Transit Time:</strong> ${m.logistics.transitDays}</div>
+        <div style="margin-bottom:0.4rem;"><strong>Hazmat Class:</strong> ${m.logistics.hazmat}</div>
+        <div><strong>Recommended Incoterm:</strong> ${m.logistics.incoterm}</div>
+      `;
+
+      document.getElementById("s6TopNtmsList").innerHTML = m.topNtms.map(n => `
+        <div style="background:var(--bg-canvas); border:1px solid var(--border-light); border-left:3.5px solid var(--primary-emerald); border-radius:var(--radius-sm); padding:0.7rem 0.85rem;">
+          <div style="font-weight:700; font-size:0.83rem; color:var(--header-deep);">${n.pillar}</div>
+          <div style="font-size:0.79rem; color:var(--text-secondary); margin-top:0.2rem;">${n.detail}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("s6RiskMatrixBody").innerHTML = m.risks.map(r => `
+        <tr>
+          <td><strong>${r.risk}</strong></td>
+          <td style="color:var(--accent-coral);">${r.impact}</td>
+          <td>${r.mitigation}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderReadinessChecklist() {
+      const container = document.getElementById("readinessChecklist");
+      container.innerHTML = COMPLIANCE_ITEMS.map((item, idx) => `
+        <label style="display:flex; align-items:flex-start; gap:0.55rem; padding:0.5rem 0.65rem; background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:var(--radius-sm); cursor:pointer;">
+          <input type="checkbox" ${checklistState[idx] ? "checked" : ""} onchange="toggleChecklist(${idx})" style="margin-top:0.2rem; accent-color:var(--primary-emerald); width:15px; height:15px;" />
+          <span style="${checklistState[idx] ? 'text-decoration:line-through; color:var(--text-muted);' : 'color:var(--text-main); font-weight:500;'}">${item}</span>
+        </label>
+      `).join("");
+
+      const doneCount = checklistState.filter(Boolean).length;
+      const pct = Math.round((doneCount / COMPLIANCE_ITEMS.length) * 100);
+      const badge = document.getElementById("readinessScoreBadge");
+      badge.textContent = `Readiness: ${pct}% (${doneCount}/${COMPLIANCE_ITEMS.length})`;
+      badge.className = `badge ${pct >= 80 ? "badge-emerald" : pct >= 50 ? "badge-amber" : "badge-slate"}`;
+    }
+
+    function toggleChecklist(idx) {
+      checklistState[idx] = !checklistState[idx];
+      renderReadinessChecklist();
+    }
+
+    /* ==========================================================================
+       MASTER RECALCULATION ENGINE (CONNECTS ALL 6 STEPS + STICKY KPI RIBBON)
+       ========================================================================== */
+    function recalculateAll() {
+      // 1. Read and Normalize Step 3 Criteria Weights
+      const rawWeights = {
+        size: Number(document.getElementById("wSliderSize").value),
+        growth: Number(document.getElementById("wSliderGrowth").value),
+        unitVal: Number(document.getElementById("wSliderUnitVal").value),
+        indiaShare: Number(document.getElementById("wSliderIndiaShare").value),
+        tariffAccess: Number(document.getElementById("wSliderTariff").value),
+        ntmEase: Number(document.getElementById("wSliderNtm").value)
+      };
+
+      const rawSum = Object.values(rawWeights).reduce((a, b) => a + b, 0) || 1;
+      const norm = {
+        size: rawWeights.size / rawSum,
+        growth: rawWeights.growth / rawSum,
+        unitVal: rawWeights.unitVal / rawSum,
+        indiaShare: rawWeights.indiaShare / rawSum,
+        tariffAccess: rawWeights.tariffAccess / rawSum,
+        ntmEase: rawWeights.ntmEase / rawSum
+      };
+
+      document.getElementById("wLabelSize").textContent = Math.round(norm.size * 100) + "%";
+      document.getElementById("wLabelGrowth").textContent = Math.round(norm.growth * 100) + "%";
+      document.getElementById("wLabelUnitVal").textContent = Math.round(norm.unitVal * 100) + "%";
+      document.getElementById("wLabelIndiaShare").textContent = Math.round(norm.indiaShare * 100) + "%";
+      document.getElementById("wLabelTariff").textContent = Math.round(norm.tariffAccess * 100) + "%";
+      document.getElementById("wLabelNtm").textContent = Math.round(norm.ntmEase * 100) + "%";
+      document.getElementById("weightSumBadge").textContent = `Raw: ${rawSum} pts → Normalized: 100%`;
+
+      // 2. Score & Sort Candidate Markets
+      const scoredMarkets = TRADE_DATA.markets.map(m => {
+        const score =
+          m.baseScores.size * norm.size +
+          m.baseScores.growth * norm.growth +
+          m.baseScores.unitVal * norm.unitVal +
+          m.baseScores.indiaShare * norm.indiaShare +
+          m.baseScores.tariffAccess * norm.tariffAccess +
+          m.baseScores.ntmEase * norm.ntmEase;
+        return { ...m, weightedScore: score };
+      }).sort((a, b) => b.weightedScore - a.weightedScore);
+
+      const previousChosenId = chosenMarket.id;
+      chosenMarket = scoredMarkets[0];
+
+      // Update Step 3 Visuals
+      document.getElementById("step3WinnerBadge").textContent = `#1 Chosen: ${chosenMarket.name} (${chosenMarket.weightedScore.toFixed(2)})`;
+      document.getElementById("marketScoreBars").innerHTML = scoredMarkets.map((m, idx) => `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>${idx === 0 ? "🏆 " : ""}#${idx + 1} ${m.name} <span style="font-weight:400; color:var(--text-muted);">(${m.indiaMfnDuty}, ${m.totalNtms} NTMs)</span></span>
+            <span class="mono" style="font-weight:800; color:${idx === 0 ? 'var(--primary-emerald)' : 'var(--text-main)'};">${m.weightedScore.toFixed(2)} / 5.00</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${(m.weightedScore / 5.0) * 100}%; background:${idx === 0 ? 'var(--primary-emerald)' : idx === 1 ? 'var(--accent-amber)' : '#94A3B8'};"></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("step3StrategicNote").innerHTML = `
+        <strong>Dynamic Selection Logic:</strong> Under your active weights, <strong>${chosenMarket.name}</strong> leads at <strong>${chosenMarket.weightedScore.toFixed(2)} / 5.00</strong> (2025 Imports: ${fmtMoneyK(chosenMarket.imports2025K)}, India Partner Share: ${chosenMarket.indiaPartnerSharePct.toFixed(2)}%, Duty: ${chosenMarket.indiaMfnDuty}). Steps 4, 5, and 6 are automatically synchronized to ${chosenMarket.name}.
+      `;
+
+      document.getElementById("marketRankingTableBody").innerHTML = scoredMarkets.map((m, idx) => `
+        <tr class="${idx === 0 ? 'highlight-row' : ''}">
+          <td><strong>#${idx + 1}</strong> ${idx === 0 ? '<span class="badge badge-emerald">CHOSEN</span>' : ''}</td>
+          <td><strong>${m.name}</strong> <span style="color:var(--text-muted); font-size:0.75rem;">(World #${m.globalImportRank})</span></td>
+          <td class="num">$${m.imports2025K.toLocaleString()}</td>
+          <td class="num" style="color:${m.growth5YPct >= 0 ? 'var(--primary-emerald)' : 'var(--accent-coral)'}; font-weight:700;">${m.growth5YPct > 0 ? '+' : ''}${m.growth5YPct}%</td>
+          <td class="num">$${m.importUnitValue.toLocaleString()}</td>
+          <td class="num">${m.indiaPartnerSharePct.toFixed(2)}%</td>
+          <td>${m.indiaMfnDuty} • ${m.tradeRemedies === "Yes" ? '<span style="color:var(--accent-coral); font-weight:700;">Remedy: Yes</span>' : 'No Remedy'}</td>
+          <td class="num">${m.totalNtms}</td>
+          <td class="num" style="font-size:0.9rem; font-weight:800; color:${idx === 0 ? 'var(--primary-emerald)' : 'var(--text-main)'};">${m.weightedScore.toFixed(2)}</td>
+        </tr>
+      `).join("");
+
+      // Sync Step 6 if Chosen Market changed
+      if (previousChosenId !== chosenMarket.id) {
+        renderStep6(chosenMarket.id);
+      }
+
+      // 3. Step 4 Volume Sizing Calculations
+      const weeklyTons = Math.max(0, Number(document.getElementById("volWeeklyInput").value) || 0);
+      const supplyWeeks = Math.max(0, Number(document.getElementById("volWeeksInput").value) || 0);
+      const targetShareCeilingPct = Number(document.getElementById("volTargetShareSlider").value) || 5.0;
+
+      const totalYear1Tons = weeklyTons * supplyWeeks;
+      const plantCapacityTons = 1800; // 150 Tons/mo nameplate
+      const plantUtilPct = (totalYear1Tons / plantCapacityTons) * 100;
+      const impliedSharePct = (totalYear1Tons / chosenMarket.importTons) * 100;
+      const targetCeilingTons = chosenMarket.importTons * (targetShareCeilingPct / 100);
+
+      document.getElementById("volWeeklyLabel").textContent = `${weeklyTons.toFixed(1)} Tons / wk`;
+      document.getElementById("volWeeksLabel").textContent = `${supplyWeeks} Weeks / yr`;
+      document.getElementById("volTargetShareLabel").textContent = `${targetShareCeilingPct.toFixed(2)}%`;
+
+      document.getElementById("step4MarketTitle").textContent = chosenMarket.name;
+      document.getElementById("step4TargetBadge").textContent = `Target Market: ${chosenMarket.name} (${chosenMarket.importTons.toLocaleString()} T/yr)`;
+      document.getElementById("volTotalTonsDisplay").textContent = `${totalYear1Tons.toLocaleString(undefined, { maximumFractionDigits: 1 })} Tons`;
+      document.getElementById("volPlantUtilDisplay").textContent = `${plantUtilPct.toFixed(1)}% of 1,800 T/yr plant capacity`;
+      document.getElementById("volImpliedShareDisplay").textContent = `${impliedSharePct.toFixed(2)}%`;
+      document.getElementById("volMarketTotalDisplay").textContent = `of ${chosenMarket.importTons.toLocaleString()} T ${chosenMarket.name} imports`;
+
+      const feasBadge = document.getElementById("volFeasibilityBadge");
+      if (impliedSharePct <= 2.0) {
+        feasBadge.textContent = "Conservative Entry (<2% Share)";
+        feasBadge.className = "badge badge-emerald";
+      } else if (impliedSharePct <= 8.0) {
+        feasBadge.textContent = "Realistic & Achievable (2%–8%)";
+        feasBadge.className = "badge badge-emerald";
+      } else {
+        feasBadge.textContent = "Aggressive Stretch (>8% Share)";
+        feasBadge.className = "badge badge-amber";
+      }
+
+      document.getElementById("volBenchmarkBars").innerHTML = `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>Planned Year 1 Export Volume</span>
+            <span class="mono" style="font-weight:800; color:var(--primary-emerald);">${totalYear1Tons.toLocaleString()} Tons (${impliedSharePct.toFixed(2)}% share)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${Math.min(100, (totalYear1Tons / Math.max(targetCeilingTons * 1.4, totalYear1Tons, 1)) * 100)}%; background:var(--primary-emerald);"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>Top-Down Target Ceiling (${targetShareCeilingPct.toFixed(1)}% of ${chosenMarket.name} Imports)</span>
+            <span class="mono" style="font-weight:800;">${Math.round(targetCeilingTons).toLocaleString()} Tons</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${Math.min(100, (targetCeilingTons / Math.max(targetCeilingTons * 1.4, totalYear1Tons, 1)) * 100)}%; background:var(--accent-amber);"></div>
+          </div>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <div class="bar-meta">
+            <span>India Existing 2025 Export Flow to ${chosenMarket.name}</span>
+            <span class="mono">${chosenMarket.indiaExportTons.toLocaleString()} Tons (${chosenMarket.indiaPartnerSharePct.toFixed(1)}% value share)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${Math.min(100, (chosenMarket.indiaExportTons / Math.max(chosenMarket.importTons, 1)) * 100)}%; background:#64748B;"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("volNarrativeBox").innerHTML = `
+        <strong>Sanity Check:</strong> Dispatching <strong>${totalYear1Tons.toLocaleString()} Tons</strong> into <strong>${chosenMarket.name}</strong> (${chosenMarket.importTons.toLocaleString()} Tons total market) captures <strong>${impliedSharePct.toFixed(2)}%</strong> of national import volume—equivalent to <strong>${((totalYear1Tons / Math.max(chosenMarket.indiaExportTons, 1)) * 100).toFixed(1)}%</strong> of India's existing 2025 export flow to ${chosenMarket.name}.
+      `;
+
+      // 4. Step 5 Unit Economics, Break-Even & Pessimistic Stress Tests
+      const fxRate = Math.max(1, Number(document.getElementById("fxRateInput").value) || 85.5);
+      const fobPrice = Math.max(0, Number(document.getElementById("pricePerTonInput").value) || 0);
+      const costApi = Math.max(0, Number(document.getElementById("costApiInput").value) || 0);
+      const costPack = Math.max(0, Number(document.getElementById("costPackInput").value) || 0);
+      const costFreight = Math.max(0, Number(document.getElementById("costFreightInput").value) || 0);
+      const varCostPerTon = costApi + costPack + costFreight;
+
+      const fixedReg = Math.max(0, Number(document.getElementById("fixedRegInput").value) || 0);
+      const fixedQa = Math.max(0, Number(document.getElementById("fixedQaInput").value) || 0);
+      const fixedGtm = Math.max(0, Number(document.getElementById("fixedGtmInput").value) || 0);
+      const totalFixedCost = fixedReg + fixedQa + fixedGtm;
+
+      const cmPerTon = fobPrice - varCostPerTon;
+      const cmPct = fobPrice > 0 ? (cmPerTon / fobPrice) * 100 : 0;
+      const year1Revenue = totalYear1Tons * fobPrice;
+      const year1TotalVarCost = totalYear1Tons * varCostPerTon;
+      const year1TotalCm = totalYear1Tons * cmPerTon;
+      const year1NetProfit = year1TotalCm - totalFixedCost;
+      const ebitdaMarginPct = year1Revenue > 0 ? (year1NetProfit / year1Revenue) * 100 : 0;
+
+      const bepTons = cmPerTon > 0 ? totalFixedCost / cmPerTon : Infinity;
+      const bepRevenue = isFinite(bepTons) ? bepTons * fobPrice : Infinity;
+      const bufferTons = isFinite(bepTons) ? totalYear1Tons - bepTons : -totalYear1Tons;
+
+      document.getElementById("finMarginBadge").textContent = `${cmPct.toFixed(1)}% Contribution Margin`;
+      document.getElementById("unitEconTableBody").innerHTML = `
+        <tr>
+          <td><strong>Year 1 Gross Export Revenue</strong> (${totalYear1Tons.toLocaleString()} T @ $${fobPrice.toLocaleString()})</td>
+          <td class="num"><strong>${fmtUsdExact(year1Revenue)}</strong></td>
+          <td class="num">${fmtInrCrores(year1Revenue, fxRate)}</td>
+        </tr>
+        <tr>
+          <td>Total Variable Costs ($${varCostPerTon.toLocaleString()}/Ton)</td>
+          <td class="num">-${fmtUsdExact(year1TotalVarCost)}</td>
+          <td class="num">-${fmtInrCrores(year1TotalVarCost, fxRate).replace("+", "")}</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>Unit Contribution Margin ($${cmPerTon.toLocaleString()}/Ton • ${cmPct.toFixed(1)}%)</td>
+          <td class="num">${fmtUsdExact(year1TotalCm)}</td>
+          <td class="num">${fmtInrCrores(year1TotalCm, fxRate)}</td>
+        </tr>
+        <tr>
+          <td>Annual Fixed Costs (Dossiers + QA + GTM)</td>
+          <td class="num">-${fmtUsdExact(totalFixedCost)}</td>
+          <td class="num">-${fmtInrCrores(totalFixedCost, fxRate).replace("+", "")}</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Year 1 Net Profit / EBITDA (${ebitdaMarginPct.toFixed(1)}% Margin)</strong></td>
+          <td class="num" style="color:${year1NetProfit >= 0 ? 'var(--primary-emerald)' : 'var(--accent-coral)'}; font-size:0.92rem;"><strong>${year1NetProfit >= 0 ? '+' : ''}${fmtUsdExact(year1NetProfit)}</strong></td>
+          <td class="num" style="color:${year1NetProfit >= 0 ? 'var(--primary-emerald)' : 'var(--accent-coral)'};"><strong>${fmtInrCrores(year1NetProfit, fxRate)}</strong></td>
+        </tr>
+      `;
+
+      document.getElementById("bepCalloutBox").innerHTML = isFinite(bepTons)
+        ? `<strong>Break-Even Threshold:</strong> You must ship <strong>${bepTons.toFixed(1)} Tons</strong> (<strong>${fmtUsdExact(bepRevenue)}</strong> revenue) to cover $${(totalFixedCost / 1000).toFixed(0)}k fixed costs—leaving a <strong>${bufferTons >= 0 ? '+' : ''}${bufferTons.toFixed(1)} Ton</strong> safety cushion at ${totalYear1Tons.toLocaleString()} Tons.`
+        : `<strong style="color:var(--accent-coral);">Negative Unit Margin Alert:</strong> Variable cost ($${varCostPerTon.toLocaleString()}/T) exceeds FOB price ($${fobPrice.toLocaleString()}/T). Break-even is unreachable until price exceeds variable cost.`;
+
+      // 5. Pessimistic Stress-Test Scenarios
+      const shockPricePct = Number(document.getElementById("shockPriceSlider").value);
+      const shockCostPct = Number(document.getElementById("shockCostSlider").value);
+      const shockVolPct = Number(document.getElementById("shockVolSlider").value);
+
+      document.getElementById("shockPriceLabel").textContent = `-${shockPricePct}%`;
+      document.getElementById("shockCostLabel").textContent = `+${shockCostPct}%`;
+      document.getElementById("shockVolLabel").textContent = `-${shockVolPct}%`;
+
+      const scenarios = [
+        {
+          name: "Base Case (Target Plan)",
+          tons: totalYear1Tons,
+          price: fobPrice,
+          vc: varCostPerTon,
+          isBase: true
+        },
+        {
+          name: `1. Price War (-${shockPricePct}% FOB Price)`,
+          tons: totalYear1Tons,
+          price: fobPrice * (1 - shockPricePct / 100),
+          vc: varCostPerTon,
+          isBase: false
+        },
+        {
+          name: `2. Input & Freight Spike (+${shockCostPct}% VC)`,
+          tons: totalYear1Tons,
+          price: fobPrice,
+          vc: varCostPerTon * (1 + shockCostPct / 100),
+          isBase: false
+        },
+        {
+          name: `3. Registration Lag (-${shockVolPct}% Volume)`,
+          tons: totalYear1Tons * (1 - shockVolPct / 100),
+          price: fobPrice,
+          vc: varCostPerTon,
+          isBase: false
+        }
+      ].map(s => {
+        const cm = s.price - s.vc;
+        const bep = cm > 0 ? totalFixedCost / cm : Infinity;
+        const ebitda = s.tons * cm - totalFixedCost;
+        return { ...s, cm, bep, ebitda };
+      });
+
+      document.getElementById("stressTestTableBody").innerHTML = scenarios.map(s => `
+        <tr class="${s.isBase ? 'highlight-row' : ''}">
+          <td><strong>${s.name}</strong></td>
+          <td class="num">${s.tons.toFixed(0)} T</td>
+          <td class="num">$${Math.round(s.price).toLocaleString()}</td>
+          <td class="num">$${Math.round(s.vc).toLocaleString()}</td>
+          <td class="num" style="color:${s.cm >= 0 ? 'var(--text-main)' : 'var(--accent-coral)'};">$${Math.round(s.cm).toLocaleString()}</td>
+          <td class="num">${isFinite(s.bep) ? s.bep.toFixed(1) + ' T' : 'N/A'}</td>
+          <td class="num" style="font-weight:800; color:${s.ebitda >= 0 ? 'var(--primary-emerald)' : 'var(--accent-coral)'};">${s.ebitda >= 0 ? '+' : ''}${fmtUsdExact(s.ebitda)}</td>
+          <td class="num" style="color:${s.ebitda >= 0 ? 'var(--primary-emerald)' : 'var(--accent-coral)'};">${fmtInrCrores(s.ebitda, fxRate)}</td>
+        </tr>
+      `).join("");
+
+      const pessimisticOnly = scenarios.slice(1);
+      const worstScenario = pessimisticOnly.reduce((min, cur) => (cur.ebitda < min.ebitda ? cur : min), pessimisticOnly[0]);
+
+      // 6. Update Always-Visible Sticky Live Summary Ribbon (All 6 KPIs)
+      document.getElementById("kpiChosenMarket").textContent = chosenMarket.name;
+      document.getElementById("kpiChosenMarketSub").textContent = `Score ${chosenMarket.weightedScore.toFixed(2)}/5.00 • ${chosenMarket.indiaMfnDuty}`;
+
+      document.getElementById("kpiTotalVolume").textContent = `${totalYear1Tons.toLocaleString(undefined, { maximumFractionDigits: 0 })} Tons`;
+      document.getElementById("kpiVolumeShareSub").textContent = `${impliedSharePct.toFixed(2)}% of ${chosenMarket.name} Imports`;
+
+      document.getElementById("kpiRevenue").textContent = fmtUsdExact(year1Revenue);
+      document.getElementById("kpiRevenueInr").textContent = `${fmtInrCrores(year1Revenue, fxRate).replace("+", "")} (@ ₹${fxRate}/$)`;
+
+      const profitCard = document.getElementById("kpiCardProfit");
+      profitCard.className = `kpi-pill ${year1NetProfit >= 0 ? "kpi-emerald" : "kpi-coral"}`;
+      document.getElementById("kpiNetProfit").textContent = `${year1NetProfit >= 0 ? "+" : ""}${fmtUsdExact(year1NetProfit)}`;
+      document.getElementById("kpiNetProfit").style.color = year1NetProfit >= 0 ? "var(--primary-emerald)" : "var(--accent-coral)";
+      document.getElementById("kpiNetProfitInr").textContent = `${fmtInrCrores(year1NetProfit, fxRate)} • ${ebitdaMarginPct.toFixed(1)}% Margin`;
+
+      document.getElementById("kpiBreakEven").textContent = isFinite(bepTons) ? `${bepTons.toFixed(1)} Tons` : "Unreachable";
+      document.getElementById("kpiBreakEvenSub").textContent = isFinite(bepTons)
+        ? `${fmtUsdExact(bepRevenue)} Rev • ${bufferTons >= 0 ? "+" : ""}${bufferTons.toFixed(0)}T Buffer`
+        : "Price < Variable Cost";
+
+      const worstCard = document.getElementById("kpiCardWorst");
+      worstCard.className = `kpi-pill ${worstScenario.ebitda >= 0 ? "kpi-amber" : "kpi-coral"}`;
+      document.getElementById("kpiWorstCase").textContent = `${worstScenario.ebitda >= 0 ? "+" : ""}${fmtUsdExact(worstScenario.ebitda)}`;
+      document.getElementById("kpiWorstCase").style.color = worstScenario.ebitda >= 0 ? "var(--accent-amber)" : "var(--accent-coral)";
+      document.getElementById("kpiWorstCaseSub").textContent = worstScenario.name.replace(/^\d+\.\s*/, "");
+
+      document.getElementById("statusCorridorSummary").textContent = `Corridor: ${chosenMarket.logistics.corridor} (${chosenMarket.logistics.transitDays})`;
+    }
+
+    /* ==========================================================================
+       RESET TO 2025 BASELINE & MODAL CONTROLS
+       ========================================================================== */
+    document.getElementById("btnResetBaseline").addEventListener("click", () => {
+      applyWeightPreset("balanced");
+      document.getElementById("volWeeklySlider").value = 20;
+      document.getElementById("volWeeklyInput").value = 20;
+      document.getElementById("volWeeksSlider").value = 50;
+      document.getElementById("volWeeksInput").value = 50;
+      document.getElementById("volTargetShareSlider").value = 5.0;
+      document.getElementById("fxRateInput").value = 85.5;
+      document.getElementById("pricePerTonInput").value = 8200;
+      document.getElementById("costApiInput").value = 5100;
+      document.getElementById("costPackInput").value = 450;
+      document.getElementById("costFreightInput").value = 600;
+      document.getElementById("fixedRegInput").value = 350000;
+      document.getElementById("fixedQaInput").value = 220000;
+      document.getElementById("fixedGtmInput").value = 380000;
+      document.getElementById("shockPriceSlider").value = 15;
+      document.getElementById("shockCostSlider").value = 20;
+      document.getElementById("shockVolSlider").value = 30;
+      activeSku = "formulated";
+      checklistState = [true, true, false, false, false, false];
+      renderStep1();
+      renderReadinessChecklist();
+      recalculateAll();
+      renderStep6(chosenMarket.id);
+    });
+
+    const modal = document.getElementById("dataGuideModal");
+    document.getElementById("btnDataGuide").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    /* ==========================================================================
+       INITIALIZE APPLICATION ON LOAD
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderStep1();
+      renderStep2();
+      populateStep6Dropdown();
+      renderReadinessChecklist();
+      recalculateAll();
+      renderStep6(chosenMarket.id);
+    });
+  </script>
+</body>
+</html>
